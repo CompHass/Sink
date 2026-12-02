@@ -9,39 +9,66 @@ const props = withDefaults(defineProps<{
   image: '',
 })
 const color = ref('#000000')
-const options = {
+const embeddedImage = shallowRef('')
+const options = computed(() => ({
   width: 256,
   height: 256,
   data: props.data,
   type: 'svg' as const,
   margin: 10,
   qrOptions: { typeNumber: 0 as const, mode: 'Byte' as const, errorCorrectionLevel: 'Q' as const },
-  imageOptions: { hideBackgroundDots: true, imageSize: 0.4, margin: 2 },
-  dotsOptions: { type: 'dots' as const, color: '#000000' },
+  imageOptions: { hideBackgroundDots: true, imageSize: 0.4, margin: 2, saveAsBlob: false },
+  dotsOptions: { type: 'dots' as const, color: color.value },
   backgroundOptions: { color: '#ffffff' },
-  image: props.image,
-  cornersSquareOptions: { type: 'extra-rounded' as const, color: '#000000' },
-  cornersDotOptions: { type: 'dot' as const, color: '#000000' },
-}
+  image: embeddedImage.value,
+  cornersSquareOptions: { type: 'extra-rounded' as const, color: color.value },
+  cornersDotOptions: { type: 'dot' as const, color: color.value },
+}))
 
-const qrCode = new QRCodeStyling(options)
+const qrCode = new QRCodeStyling(options.value)
 const qrCodeEl = useTemplateRef<HTMLElement>('qrCodeEl')
 
-function updateColor(newColor: string) {
-  qrCode.update({
-    dotsOptions: { type: 'dots' as const, color: newColor },
-    cornersSquareOptions: { type: 'extra-rounded' as const, color: newColor },
-    cornersDotOptions: { type: 'dot' as const, color: newColor },
-  })
-}
-
-watch(color, (newColor) => {
-  updateColor(newColor)
+watch(options, (value) => {
+  qrCode.update(value)
 })
 
-function downloadQRCode() {
+watch(() => props.image, async (source, _, onCleanup) => {
+  embeddedImage.value = ''
+  if (!source)
+    return
+
+  let active = true
+  onCleanup(() => {
+    active = false
+  })
+
+  // Keep the plain QR usable while the optional logo loads.
+  const logo = new Image()
+  logo.crossOrigin = 'anonymous'
+  logo.src = source
+  try {
+    await logo.decode()
+    if (!active)
+      return
+
+    const canvas = document.createElement('canvas')
+    canvas.width = logo.naturalWidth
+    canvas.height = logo.naturalHeight
+    const context = canvas.getContext('2d')
+    if (context) {
+      context.drawImage(logo, 0, 0)
+      embeddedImage.value = canvas.toDataURL('image/png')
+    }
+  }
+  catch {
+    // A failed logo must leave the preview and export usable.
+  }
+}, { immediate: true })
+
+async function downloadQRCode() {
   const slug = props.data.split('/').pop()
-  qrCode.download({
+  // Export a snapshot so that logo or color updates cannot interrupt the download.
+  await new QRCodeStyling(options.value).download({
     extension: 'png',
     name: `qr_${slug}`,
   })
@@ -49,7 +76,7 @@ function downloadQRCode() {
 
 onMounted(() => {
   if (qrCodeEl.value) {
-    qrCode.append(qrCodeEl.value as unknown as HTMLElement)
+    qrCode.append(qrCodeEl.value)
   }
 })
 </script>
