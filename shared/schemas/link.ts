@@ -1,5 +1,6 @@
 import { customAlphabet } from 'nanoid'
 import { z } from 'zod'
+import { QR_LOGO_UPLOAD_PREFIX } from '../utils/image'
 import { LINK_PASSWORD_MASK_PREFIX } from '../utils/link-password'
 
 const { slugRegex, reserveSlug } = useAppConfig()
@@ -83,7 +84,10 @@ export const LinkFieldsSchema = z.object({
   image: z.string().trim().max(128).optional().describe('Overrides the image in the link preview.'),
   apple: z.string().trim().url().max(MAX_URL_LENGTH).optional().describe('Apple App Store redirect URL.'),
   google: z.string().trim().url().max(MAX_URL_LENGTH).optional().describe('Google Play Store redirect URL.'),
-  qrLogo: z.string().trim().url().max(MAX_URL_LENGTH).optional().describe('Image URL shown in the center of the QR code. Defaults to the destination favicon.'),
+  qrLogo: z.string().trim().max(MAX_URL_LENGTH).refine(
+    value => value.startsWith(QR_LOGO_UPLOAD_PREFIX) || z.url().safeParse(value).success,
+    'qrLogo must be a URL or an uploaded image path',
+  ).optional().describe('Image shown in the center of the QR code: a URL or an uploaded /_assets/images/ path. Defaults to the destination favicon.'),
   cloaking: z.boolean().optional().describe('Mask the destination URL behind the short link.'),
   redirectWithQuery: z.boolean().optional().describe('Append incoming query parameters to the destination URL.'),
   proxy: z.boolean().optional().describe('Reverse-proxy the destination instead of redirecting.'),

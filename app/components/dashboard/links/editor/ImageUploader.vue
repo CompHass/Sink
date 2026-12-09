@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { ImagePlus, Loader2, X } from '@lucide/vue'
 import { toast } from 'vue-sonner'
-import { IMAGE_ALLOWED_TYPES, IMAGE_MAX_SIZE } from '#shared/utils/image'
+import { IMAGE_ALLOWED_TYPES, IMAGE_MAX_SIZE, OG_IMAGE_RATIO } from '#shared/utils/image'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   slug: string
   inputId: string
-}>()
+  ratio?: number
+}>(), {
+  ratio: OG_IMAGE_RATIO,
+})
 
 const imageUrl = defineModel<string>()
 
@@ -108,7 +111,7 @@ function openFilePicker() {
     >
     <AspectRatio
       v-if="!imageUrl"
-      :ratio="1200 / 630"
+      :ratio="ratio"
       class="
         relative flex cursor-pointer items-center justify-center rounded-md
         border-2 border-dashed transition-colors outline-none
@@ -144,11 +147,15 @@ function openFilePicker() {
         />
         <ImagePlus v-else aria-hidden="true" class="size-8" />
         <span class="text-sm">{{ canUpload ? $t('links.form.image_upload_hint') : $t('links.form.slug_required') }}</span>
-        <span v-if="canUpload" class="text-xs opacity-60">{{ $t('links.form.image_ratio_hint') }}</span>
+        <span
+          v-if="canUpload && ratio === OG_IMAGE_RATIO" class="
+            text-xs opacity-60
+          "
+        >{{ $t('links.form.image_ratio_hint') }}</span>
       </div>
     </AspectRatio>
 
-    <AspectRatio v-else :ratio="1200 / 630" class="relative">
+    <AspectRatio v-else :ratio="ratio" class="relative">
       <img
         :src="imageUrl"
         :alt="$t('links.form.image_preview')"
