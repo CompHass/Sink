@@ -8,6 +8,7 @@ const editableOptionalLinkFields = [
   'image',
   'apple',
   'google',
+  'qrLogo',
   'cloaking',
   'redirectWithQuery',
   'proxy',

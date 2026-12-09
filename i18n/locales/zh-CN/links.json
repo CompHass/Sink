@@ -74,6 +74,8 @@
       "device_redirect": "设备跳转",
       "google_play": "Google Play 链接",
       "app_store": "App Store 链接",
+      "qr_logo_label": "二维码 Logo",
+      "qr_logo_description": "显示在二维码中央的图片。留空则使用目标网站图标。",
       "link_settings": "链接设置",
       "redirect_with_query_label": "携带查询参数跳转",
       "redirect_with_query_description": "将短链接的查询参数追加到目标 URL。优先级高于全局设置。",
@@ -145,6 +147,7 @@
     },
     "update_failed": "更新链接失败",
     "create_failed": "创建链接失败",
+    "slug_exists": "短链接 \"{slug}\" 已被使用。请换一个，或编辑现有链接。",
     "ai_slug_failed": "AI 生成短链失败",
     "ai_og_failed": "生成 AI OpenGraph 失败",
     "ai_og_success": "成功生成 AI OpenGraph"

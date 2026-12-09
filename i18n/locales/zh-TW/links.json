@@ -74,6 +74,8 @@
       "device_redirect": "設備跳轉",
       "google_play": "Google Play 連結",
       "app_store": "App Store 連結",
+      "qr_logo_label": "QR 碼 Logo",
+      "qr_logo_description": "顯示在 QR 碼中央的圖片。留空則使用目標網站圖示。",
       "link_settings": "連結設置",
       "redirect_with_query_label": "攜帶查詢參數跳轉",
       "redirect_with_query_description": "將短連結的查詢參數附加到目標 URL。優先級高於全域設定。",
@@ -145,6 +147,7 @@
     },
     "update_failed": "更新連結失敗",
     "create_failed": "創建連結失敗",
+    "slug_exists": "短連結 \"{slug}\" 已被使用。請換一個，或編輯現有連結。",
     "ai_slug_failed": "AI 生成短連結失敗",
     "ai_og_failed": "生成 AI OpenGraph 失敗",
     "ai_og_success": "成功生成 AI OpenGraph"

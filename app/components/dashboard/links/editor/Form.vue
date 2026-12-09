@@ -47,8 +47,11 @@ const form = useForm({
     }
     catch (error) {
       console.error(error)
+      const slugTaken = !props.isEdit && (error as { status?: number })?.status === 409
       toast.error(props.isEdit ? t('links.update_failed') : t('links.create_failed'), {
-        description: error instanceof Error ? error.message : String(error),
+        description: slugTaken
+          ? t('links.slug_exists', { slug: value.slug })
+          : error instanceof Error ? error.message : String(error),
       })
     }
   },
@@ -179,7 +182,7 @@ function getInitialAdvancedSections() {
     sections.push('og')
   if (props.link.google || props.link.apple)
     sections.push('device')
-  if (props.link.expiration || props.link.cloaking || props.link.redirectWithQuery || props.link.proxy || props.link.password || props.link.unsafe)
+  if (props.link.expiration || props.link.cloaking || props.link.redirectWithQuery || props.link.proxy || props.link.password || props.link.unsafe || props.link.qrLogo)
     sections.push('link_settings')
   if (props.link.geo && Object.keys(props.link.geo).length)
     sections.push('geo')
@@ -194,10 +197,12 @@ async function submitForm() {
 
   await form.handleSubmit()
 
-  const fieldOrder = ['url', 'slug', 'comment', 'google', 'apple'] as const
+  const fieldOrder = ['url', 'slug', 'comment', 'qrLogo', 'google', 'apple'] as const
   const firstInvalidField = fieldOrder.find(name => Boolean(form.getFieldMeta(name)?.errors.length))
   if ((firstInvalidField === 'google' || firstInvalidField === 'apple') && !advancedSections.value.includes('device'))
     advancedSections.value = [...advancedSections.value, 'device']
+  if (firstInvalidField === 'qrLogo' && !advancedSections.value.includes('link_settings'))
+    advancedSections.value = [...advancedSections.value, 'link_settings']
 
   await nextTick()
   const firstError = firstInvalidField

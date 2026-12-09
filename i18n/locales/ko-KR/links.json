@@ -74,6 +74,8 @@
       "device_redirect": "기기별 리디렉션",
       "google_play": "Google Play URL",
       "app_store": "App Store URL",
+      "qr_logo_label": "QR 코드 로고",
+      "qr_logo_description": "QR 코드 중앙에 표시되는 이미지입니다. 비워 두면 대상 사이트 아이콘을 사용합니다.",
       "link_settings": "링크 설정",
       "redirect_with_query_label": "쿼리 매개변수와 함께 리디렉션",
       "redirect_with_query_description": "단축 링크의 쿼리 매개변수를 대상 URL에 추가합니다. 전역 설정을 재정의합니다.",
@@ -145,6 +147,7 @@
     },
     "update_failed": "링크 업데이트에 실패했습니다",
     "create_failed": "링크 생성에 실패했습니다",
+    "slug_exists": "슬러그 \"{slug}\"은(는) 이미 사용 중입니다. 다른 슬러그를 선택하거나 기존 링크를 편집하세요.",
     "ai_slug_failed": "AI 슬러그 생성에 실패했습니다",
     "ai_og_failed": "AI OpenGraph 생성에 실패했습니다",
     "ai_og_success": "AI OpenGraph가 성공적으로 생성되었습니다"

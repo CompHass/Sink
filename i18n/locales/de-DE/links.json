@@ -74,6 +74,8 @@
       "device_redirect": "Geräteweiterleitung",
       "google_play": "Google Play URL",
       "app_store": "App Store URL",
+      "qr_logo_label": "QR-Code-Logo",
+      "qr_logo_description": "Bild in der Mitte des QR-Codes. Leer lassen, um das Symbol der Zielseite zu verwenden.",
       "link_settings": "Link-Einstellungen",
       "redirect_with_query_label": "Mit Query-Parametern weiterleiten",
       "redirect_with_query_description": "Query-Parameter des Kurzlinks an die Ziel-URL anhängen. Überschreibt die globale Einstellung.",
@@ -145,6 +147,7 @@
     },
     "update_failed": "Link konnte nicht aktualisiert werden",
     "create_failed": "Link konnte nicht erstellt werden",
+    "slug_exists": "Der Slug \"{slug}\" wird bereits verwendet. Wähle einen anderen oder bearbeite den bestehenden Link.",
     "ai_slug_failed": "KI-Slug konnte nicht generiert werden",
     "ai_og_failed": "Fehler beim Generieren des KI-OpenGraph",
     "ai_og_success": "KI-OpenGraph erfolgreich generiert"

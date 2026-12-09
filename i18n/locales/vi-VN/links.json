@@ -74,6 +74,8 @@
       "device_redirect": "Chuyển hướng theo thiết bị",
       "google_play": "URL Google Play",
       "app_store": "URL App Store",
+      "qr_logo_label": "Logo mã QR",
+      "qr_logo_description": "Hình ảnh hiển thị ở giữa mã QR. Để trống để dùng biểu tượng của trang đích.",
       "link_settings": "Cài đặt liên kết",
       "redirect_with_query_label": "Chuyển hướng kèm tham số truy vấn",
       "redirect_with_query_description": "Thêm tham số truy vấn từ liên kết rút gọn vào URL đích. Ghi đè cài đặt toàn cục.",
@@ -145,6 +147,7 @@
     },
     "update_failed": "Cập nhật liên kết thất bại",
     "create_failed": "Tạo liên kết thất bại",
+    "slug_exists": "Slug \"{slug}\" đã được sử dụng. Hãy chọn slug khác hoặc chỉnh sửa liên kết hiện có.",
     "ai_slug_failed": "Tạo slug AI thất bại",
     "ai_og_failed": "Không thể tạo AI OpenGraph",
     "ai_og_success": "Tạo AI OpenGraph thành công"
