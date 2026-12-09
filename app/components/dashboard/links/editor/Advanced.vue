@@ -98,6 +98,25 @@ async function aiOg() {
       </AccordionTrigger>
       <AccordionContent class="px-1">
         <FieldGroup>
+          <props.form.Field
+            v-slot="{ field }"
+            name="qrLogo"
+            :validators="{ onBlur: validateOptionalUrl, onSubmit: validateOptionalUrl }"
+          >
+            <DashboardLinksEditorFieldInput
+              :field="field"
+              :input-id="`${idPrefix}-${field.name}`"
+              :label="$t('links.form.qr_logo_label')"
+              :description="$t('links.form.qr_logo_description')"
+              placeholder="https://example.com/logo.png"
+              inputmode="url"
+              autocomplete="off"
+              :invalid="isInvalid(field)"
+              :aria-invalid="getAriaInvalid(field)"
+              :errors="formatErrors(field.state.meta.errors)"
+            />
+          </props.form.Field>
+
           <props.form.Field v-slot="{ field }" name="redirectWithQuery">
             <DashboardLinksEditorFieldSwitch
               :id="`${idPrefix}-${field.name}`"

@@ -116,6 +116,22 @@ describe('/api/link/create', { concurrent: false }, () => {
     expect(data.shortLink).toContain(payload.slug)
   })
 
+  it('stores a custom QR code logo', async () => {
+    const slug = trackSlug(`qr-logo-${crypto.randomUUID()}`)
+    const qrLogo = 'https://example.com/logo.png'
+    const response = await postJson('/api/link/create', { url: 'https://example.com/qr', slug, qrLogo })
+    expect(response.status).toBe(201)
+
+    const queryResponse = await fetchWithAuth(`/api/link/query?slug=${slug}`)
+    const data = await queryResponse.json() as { qrLogo?: string }
+    expect(data.qrLogo).toBe(qrLogo)
+  })
+
+  it('rejects an invalid QR code logo URL', async () => {
+    const response = await postJson('/api/link/create', { url: 'https://example.com/qr', slug: `qr-bad-${crypto.randomUUID()}`, qrLogo: 'not-a-url' })
+    expect(response.status).toBe(400)
+  })
+
   it('creates and searches for a long target URL', async () => {
     const slug = trackSlug(`long-url-${crypto.randomUUID()}`)
     const url = `https://example.com/preview?payload=${'a'.repeat(9_000)}`

@@ -15,6 +15,7 @@ export const links = sqliteTable('links', {
   image: text(),
   apple: text(),
   google: text(),
+  qrLogo: text('qr_logo'),
   cloaking: integer({ mode: 'boolean' }),
   redirectWithQuery: integer('redirect_with_query', { mode: 'boolean' }),
   proxy: integer({ mode: 'boolean' }),

@@ -5,6 +5,7 @@ defineProps<{
   field: AnyFieldApi
   inputId: string
   label: string
+  description?: string
   type?: string
   inputmode?: string
   placeholder?: string
@@ -21,6 +22,9 @@ defineProps<{
     <FieldLabel :for="inputId">
       {{ label }}
     </FieldLabel>
+    <FieldDescription v-if="description">
+      {{ description }}
+    </FieldDescription>
     <Input
       :id="inputId"
       :name="field.name"

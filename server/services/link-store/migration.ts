@@ -54,10 +54,10 @@ export async function insertMigratedKvLink(event: H3Event, link: Link, effective
   const insert = DB.prepare(`
     INSERT INTO links (
       slug, id, url, comment, created_at, updated_at, expiration, title,
-      description, image, apple, google, cloaking, redirect_with_query,
+      description, image, apple, google, qr_logo, cloaking, redirect_with_query,
       proxy, password, unsafe, geo, normalized_url, effective_expires_at
     )
-    SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+    SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
     WHERE NOT EXISTS (SELECT 1 FROM link_tombstones WHERE slug = ?)
     ON CONFLICT(slug) DO NOTHING
   `).bind(
@@ -73,6 +73,7 @@ export async function insertMigratedKvLink(event: H3Event, link: Link, effective
     values.image,
     values.apple,
     values.google,
+    values.qrLogo,
     values.cloaking === null ? null : Number(values.cloaking),
     values.redirectWithQuery === null ? null : Number(values.redirectWithQuery),
     values.proxy === null ? null : Number(values.proxy),

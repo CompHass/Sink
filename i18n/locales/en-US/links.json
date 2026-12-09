@@ -74,6 +74,8 @@
       "device_redirect": "Device Redirect",
       "google_play": "Google Play URL",
       "app_store": "App Store URL",
+      "qr_logo_label": "QR code logo",
+      "qr_logo_description": "Image shown in the center of the QR code. Leave empty to use the destination site icon.",
       "link_settings": "Link Settings",
       "redirect_with_query_label": "Redirect with Query Parameters",
       "redirect_with_query_description": "Append query parameters from the short link to the destination URL. Overrides global setting.",
@@ -145,6 +147,7 @@
     },
     "update_failed": "Failed to update link",
     "create_failed": "Failed to create link",
+    "slug_exists": "The slug \"{slug}\" is already in use. Choose another one or edit the existing link.",
     "ai_slug_failed": "Failed to generate AI slug",
     "ai_og_failed": "Failed to generate AI OpenGraph",
     "ai_og_success": "AI OpenGraph generated successfully"

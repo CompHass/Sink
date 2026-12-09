@@ -74,6 +74,8 @@
       "device_redirect": "Redirect Perangkat",
       "google_play": "URL Google Play",
       "app_store": "URL App Store",
+      "qr_logo_label": "Logo kode QR",
+      "qr_logo_description": "Gambar di tengah kode QR. Kosongkan untuk memakai ikon situs tujuan.",
       "link_settings": "Pengaturan Tautan",
       "redirect_with_query_label": "Redirect dengan Parameter Query",
       "redirect_with_query_description": "Tambahkan parameter query ke URL tujuan.",
@@ -145,6 +147,7 @@
     },
     "update_failed": "Gagal memperbarui tautan",
     "create_failed": "Gagal membuat tautan",
+    "slug_exists": "Slug \"{slug}\" sudah digunakan. Pilih slug lain atau edit tautan yang ada.",
     "ai_slug_failed": "Gagal membuat slug AI",
     "ai_og_failed": "Gagal membuat OpenGraph AI",
     "ai_og_success": "OpenGraph AI berhasil dibuat"

@@ -74,6 +74,8 @@
       "device_redirect": "Redirecionamento de dispositivo",
       "google_play": "URL do Google Play",
       "app_store": "URL da App Store",
+      "qr_logo_label": "Logótipo do código QR",
+      "qr_logo_description": "Imagem apresentada no centro do código QR. Deixe vazio para utilizar o ícone do site de destino.",
       "link_settings": "Definições do link",
       "redirect_with_query_label": "Redirecionar com parâmetros de consulta",
       "redirect_with_query_description": "Anexar parâmetros de consulta do link curto ao URL de destino. Substitui a definição global.",
@@ -145,6 +147,7 @@
     },
     "update_failed": "Falha ao atualizar link",
     "create_failed": "Falha ao criar link",
+    "slug_exists": "O slug \"{slug}\" já está a ser utilizado. Escolha outro ou edite a ligação existente.",
     "ai_slug_failed": "Falha ao gerar slug via IA",
     "ai_og_failed": "Falha ao gerar OpenGraph da IA",
     "ai_og_success": "OpenGraph da IA gerado com sucesso"
