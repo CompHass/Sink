@@ -7,6 +7,7 @@ import type { DashboardLinkFormData } from '@/types/dashboard-links'
 import { today } from '@internationalized/date'
 import { CalendarIcon, Plus, Sparkles, Trash2 } from '@lucide/vue'
 import { toast } from 'vue-sonner'
+import { QR_LOGO_UPLOAD_PREFIX } from '#shared/utils/image'
 import { isMaskedLinkPassword, LINK_PASSWORD_MASK_PREFIX } from '#shared/utils/link-password'
 import { cn } from '@/lib/utils'
 
@@ -57,6 +58,11 @@ function formatPasswordDisplay(password: string) {
     : password
 }
 
+// Uploaded logos are same-origin R2 paths, which avoids CORS when drawing them into the QR code.
+function validateQrLogo(ctx: { value: string }) {
+  return ctx.value.startsWith(QR_LOGO_UPLOAD_PREFIX) ? undefined : props.validateOptionalUrl(ctx)
+}
+
 const aiOgPending = ref(false)
 async function aiOg() {
   const url = props.form.getFieldValue('url') as string
@@ -101,7 +107,7 @@ async function aiOg() {
           <props.form.Field
             v-slot="{ field }"
             name="qrLogo"
-            :validators="{ onBlur: validateOptionalUrl, onSubmit: validateOptionalUrl }"
+            :validators="{ onBlur: validateQrLogo, onSubmit: validateQrLogo }"
           >
             <DashboardLinksEditorFieldInput
               :field="field"
@@ -115,6 +121,15 @@ async function aiOg() {
               :aria-invalid="getAriaInvalid(field)"
               :errors="formatErrors(field.state.meta.errors)"
             />
+            <div class="w-40">
+              <DashboardLinksEditorImageUploader
+                :model-value="field.state.value"
+                :slug="currentSlug"
+                :input-id="`${idPrefix}-${field.name}-upload`"
+                :ratio="1"
+                @update:model-value="field.handleChange($event || '')"
+              />
+            </div>
           </props.form.Field>
 
           <props.form.Field v-slot="{ field }" name="redirectWithQuery">

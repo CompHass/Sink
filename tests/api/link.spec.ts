@@ -127,8 +127,17 @@ describe('/api/link/create', { concurrent: false }, () => {
     expect(data.qrLogo).toBe(qrLogo)
   })
 
-  it('rejects an invalid QR code logo URL', async () => {
-    const response = await postJson('/api/link/create', { url: 'https://example.com/qr', slug: `qr-bad-${crypto.randomUUID()}`, qrLogo: 'not-a-url' })
+  it('accepts an uploaded QR code logo path', async () => {
+    const slug = trackSlug(`qr-upload-${crypto.randomUUID()}`)
+    const qrLogo = `/_assets/images/${slug}/logo.png`
+    const response = await postJson('/api/link/create', { url: 'https://example.com/qr', slug, qrLogo })
+    expect(response.status).toBe(201)
+    const data = await response.json() as { link: { qrLogo?: string } }
+    expect(data.link.qrLogo).toBe(qrLogo)
+  })
+
+  it.each(['not-a-url', '/etc/logo.png'])('rejects an invalid QR code logo %s', async (qrLogo) => {
+    const response = await postJson('/api/link/create', { url: 'https://example.com/qr', slug: `qr-bad-${crypto.randomUUID()}`, qrLogo })
     expect(response.status).toBe(400)
   })
 
